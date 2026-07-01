@@ -1,0 +1,20 @@
+{
+  "event": "MESSAGES_UPSERT",
+  "instance": "atendente",
+  "data": {
+    "key": {
+      "remoteJid": "551188887777@s.whatsapp.net",
+      "fromMe": false,
+      "id": "FAKE-SAUDACAO-001"
+    },
+    "pushName": "Cliente Teste",
+    "message": {
+      "conversation": "Oi, bom dia! Vocês abrem que horas?"
+    },
+    "messageType": "conversation",
+    "messageTimestamp": 1719500000
+  },
+  "date_time": "2026-06-27T10:00:00.000Z",
+  "sender": "551188887777@s.whatsapp.net",
+  "apikey": "test"
+}

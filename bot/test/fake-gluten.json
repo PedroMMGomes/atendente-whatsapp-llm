@@ -1,0 +1,20 @@
+{
+  "event": "MESSAGES_UPSERT",
+  "instance": "atendente",
+  "data": {
+    "key": {
+      "remoteJid": "551188887777@s.whatsapp.net",
+      "fromMe": false,
+      "id": "FAKE-GLUTEN-002"
+    },
+    "pushName": "Cliente Teste",
+    "message": {
+      "conversation": "Tem pizza sem glúten?"
+    },
+    "messageType": "conversation",
+    "messageTimestamp": 1719500060
+  },
+  "date_time": "2026-06-27T10:01:00.000Z",
+  "sender": "551188887777@s.whatsapp.net",
+  "apikey": "test"
+}

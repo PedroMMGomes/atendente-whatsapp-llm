@@ -1,0 +1,86 @@
+# docker-compose.yml — Atendente de WhatsApp com Evolution API v2.1.1 + Bot
+# Portas host INCOMUNS para evitar conflito (8080/3000 em uso).
+# Comunicação entre containers usa nomes de serviço na rede evolution-net.
+
+services:
+  api:
+    container_name: evolution_api
+    image: evoapicloud/evolution-api:v2.1.1
+    restart: always
+    ports:
+      - "18080:8080"
+    volumes:
+      - evolution_instances:/evolution/instances
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - evolution-net
+
+  manager:
+    container_name: evolution_manager
+    image: evoapicloud/evolution-manager:latest
+    restart: always
+    ports:
+      - "13000:80"
+    networks:
+      - evolution-net
+
+  postgres:
+    container_name: evolution_postgres
+    image: postgres:15
+    restart: always
+    command: ["postgres", "-c", "max_connections=1000", "-c", "listen_addresses=*"]
+    environment:
+      POSTGRES_DB: evolution
+      POSTGRES_USER: evo
+      POSTGRES_PASSWORD: evo
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evo -d evolution"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - evolution-net
+
+  redis:
+    container_name: evolution_redis
+    image: redis:latest
+    restart: always
+    command: redis-server --port 6379 --appendonly yes
+    ports:
+      - "16379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - evolution-net
+
+  bot:
+    container_name: evolution_bot
+    build: ./bot
+    restart: always
+    ports:
+      - "13001:13001"
+    env_file:
+      - .env
+    depends_on:
+      - api
+    networks:
+      - evolution-net
+
+networks:
+  evolution-net:
+    driver: bridge
+
+volumes:
+  evolution_instances:
+  postgres_data:
+  redis_data:
